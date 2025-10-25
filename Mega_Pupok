@@ -1,0 +1,30 @@
+import telebot
+import random
+bot = telebot.TeleBot("8298388603:AAGr258U-_wYufTkR4BwyvTLKgK0NswDs5w")
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "Привет, я бот и я хочу сделать мир еще чище через тебя, человек, который уже в этом учавствует ;)")
+
+@bot.message_handler(commands=['idea'])
+def send_idea(message):
+    # bot.reply_to(message )
+    ideas = ('создай или присоединись к сообществу, которое в виде соревнования мотивирует всех эффективней помогать природе', 'раз в неделю проводи челлендж "энергетический детокс", где тебе нужно будет целый ден провести без электричества, гаджетов и транспорта ','заведи дневник, где ты будешь записывать все, что ты сделал для эффективной поддержки экологии, поощряй свои действия','отведи специальное хранилище в своем доме для мусора для утилизации, и каждую неделю отвози на приемник такого мусора', 'отделяй крышки от бутылок при утилизации', 'тетропаковые пакеты молока тоже нужно утилизировать!', 'утилизация может быть неплохим заработком в некоторых странах', 'за бутылки и банки можно получать деньги, таких заведений в городах достаточно.')
+    bot.reply_to(message, random.choice(ideas))
+
+
+bot.delete_my_commands(scope=None, language_code=None)
+
+bot.set_my_commands(
+    commands=[
+        telebot.types.BotCommand("start", "чезабот?"),
+        telebot.types.BotCommand("idea", "дай ка идею"),
+        
+    ],
+    
+)
+
+
+cmd = bot.get_my_commands(scope=None, language_code=None)
+print([c.to_json() for c in cmd])
+    
+bot.infinity_polling()
